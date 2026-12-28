@@ -1,0 +1,132 @@
+{
+  "module": "login-anomaly",
+  "datasetName": "SYNTHETIC Login Telemetry (injected impossible travel & stuffing)",
+  "datasetSize": 1500,
+  "methodology": {
+    "split": "80% Train / 20% Holdout Outlier Evaluation",
+    "validation": "Unsupervised Isolation Forest evaluated vs injected ground truth",
+    "featureCount": 5,
+    "notes": "SYNTHETIC telemetry logs with injected anomalies. Isolation Forest model is live-loaded and scores every /auth/login attempt."
+  },
+  "models": [
+    {
+      "algorithm": "Isolation Forest (150 Trees)",
+      "accuracy": 0.983,
+      "precision": 0.878,
+      "recall": 1.0,
+      "f1Score": 0.935,
+      "rocAuc": 0.998,
+      "latencyMs": 0.123,
+      "isChampion": true
+    },
+    {
+      "algorithm": "One-Class SVM (RBF Kernel)",
+      "accuracy": 0.907,
+      "precision": 0.562,
+      "recall": 1.0,
+      "f1Score": 0.72,
+      "rocAuc": 1.0,
+      "latencyMs": 0.039,
+      "isChampion": false
+    }
+  ],
+  "confusionMatrix": {
+    "truePositive": 36,
+    "falsePositive": 5,
+    "falseNegative": 0,
+    "trueNegative": 259
+  },
+  "rocCurve": [
+    {
+      "fpr": 0.0,
+      "tpr": 0.0
+    },
+    {
+      "fpr": 0.0,
+      "tpr": 0.028
+    },
+    {
+      "fpr": 0.0,
+      "tpr": 0.611
+    },
+    {
+      "fpr": 0.004,
+      "tpr": 0.611
+    },
+    {
+      "fpr": 0.004,
+      "tpr": 0.944
+    },
+    {
+      "fpr": 0.008,
+      "tpr": 0.944
+    },
+    {
+      "fpr": 0.008,
+      "tpr": 1.0
+    },
+    {
+      "fpr": 0.246,
+      "tpr": 1.0
+    },
+    {
+      "fpr": 0.254,
+      "tpr": 1.0
+    },
+    {
+      "fpr": 0.723,
+      "tpr": 1.0
+    },
+    {
+      "fpr": 0.731,
+      "tpr": 1.0
+    },
+    {
+      "fpr": 0.879,
+      "tpr": 1.0
+    },
+    {
+      "fpr": 0.886,
+      "tpr": 1.0
+    },
+    {
+      "fpr": 0.97,
+      "tpr": 1.0
+    },
+    {
+      "fpr": 0.977,
+      "tpr": 1.0
+    },
+    {
+      "fpr": 1.0,
+      "tpr": 1.0
+    }
+  ],
+  "featureImportances": [
+    {
+      "feature": "Unfamiliar Device Flag",
+      "importance": 0.246,
+      "description": "Unrecognized User-Agent / device fingerprint"
+    },
+    {
+      "feature": "Geographic Travel Velocity",
+      "importance": 0.207,
+      "description": "Speed implied between consecutive logins (km/h)"
+    },
+    {
+      "feature": "Failed Auth Streak",
+      "importance": 0.205,
+      "description": "Consecutive failed attempts preceding this login"
+    },
+    {
+      "feature": "TOR / Proxy Indicator",
+      "importance": 0.194,
+      "description": "Connection originating from anonymizing relay"
+    },
+    {
+      "feature": "Access Hour (UTC)",
+      "importance": 0.148,
+      "description": "Deviation from typical working/evening login hours"
+    }
+  ]
+}

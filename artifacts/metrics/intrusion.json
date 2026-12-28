@@ -1,0 +1,80 @@
+{
+  "module": "intrusion",
+  "datasetName": "SYNTHETIC Network Flow Corpus (replace with NSL-KDD)",
+  "datasetSize": 1200,
+  "methodology": {
+    "split": "80% Train / 20% Stratified Holdout Test",
+    "validation": "Computed on real holdout split (seed=42)",
+    "featureCount": 5,
+    "notes": "SYNTHETIC STAND-IN METRICS for the NSL-KDD intrusion detection stretch module."
+  },
+  "models": [
+    {
+      "algorithm": "Random Forest (150 Estimators)",
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1Score": 1.0,
+      "rocAuc": 1.0,
+      "latencyMs": 0.128,
+      "isChampion": true
+    },
+    {
+      "algorithm": "Decision Tree (CART)",
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1Score": 1.0,
+      "rocAuc": 1.0,
+      "latencyMs": 0.01,
+      "isChampion": false
+    }
+  ],
+  "confusionMatrix": {
+    "truePositive": 120,
+    "falsePositive": 0,
+    "falseNegative": 0,
+    "trueNegative": 120
+  },
+  "rocCurve": [
+    {
+      "fpr": 0.0,
+      "tpr": 0.0
+    },
+    {
+      "fpr": 0.0,
+      "tpr": 1.0
+    },
+    {
+      "fpr": 1.0,
+      "tpr": 1.0
+    }
+  ],
+  "featureImportances": [
+    {
+      "feature": "Same-Service Connection Rate",
+      "importance": 0.348,
+      "description": "Fraction of connections targeting the same service"
+    },
+    {
+      "feature": "SYN Error Rate",
+      "importance": 0.341,
+      "description": "Percentage of connections exhibiting SYN handshake errors"
+    },
+    {
+      "feature": "Destination Bytes Transferred",
+      "importance": 0.251,
+      "description": "Data bytes returned from destination host"
+    },
+    {
+      "feature": "Source Bytes Transferred",
+      "importance": 0.06,
+      "description": "Data bytes sent from source to destination host"
+    },
+    {
+      "feature": "Failed Login Attempts",
+      "importance": 0.0,
+      "description": "Authentication failure count on the connection"
+    }
+  ]
+}

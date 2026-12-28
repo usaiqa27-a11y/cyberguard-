@@ -1,0 +1,32 @@
+version: "3.9"
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: cyberguard_mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: cyberguard
+
+  api:
+    build: .
+    container_name: cyberguard_api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      MONGODB_URL: mongodb://mongodb:27017
+      DATABASE_NAME: cyberguard
+      SECRET_KEY: ${SECRET_KEY:-cyberguard_super_secure_jwt_secret_key_2026}
+      CORS_ORIGINS: "http://localhost:5173,http://127.0.0.1:5173"
+    depends_on:
+      - mongodb
+    volumes:
+      - ./artifacts:/app/artifacts
+
+volumes:
+  mongo_data:

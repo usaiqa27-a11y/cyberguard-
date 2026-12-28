@@ -1,0 +1,137 @@
+{
+  "module": "email",
+  "datasetName": "SYNTHETIC Email Corpus (replace with Kaggle Phishing + SMS Spam)",
+  "datasetSize": 800,
+  "methodology": {
+    "split": "80% Train / 20% Stratified Holdout Test",
+    "validation": "Computed on real holdout split (seed=42)",
+    "featureCount": 1096,
+    "notes": "SYNTHETIC STAND-IN METRICS computed from actual TF-IDF holdout evaluation. Replace with Kaggle Phishing Email Dataset & SMS Spam Collection."
+  },
+  "models": [
+    {
+      "algorithm": "TF-IDF + Logistic Regression",
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1Score": 1.0,
+      "rocAuc": 1.0,
+      "latencyMs": 0.06,
+      "isChampion": true
+    },
+    {
+      "algorithm": "TF-IDF + Multinomial Naive Bayes",
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1Score": 1.0,
+      "rocAuc": 1.0,
+      "latencyMs": 0.073,
+      "isChampion": false
+    }
+  ],
+  "confusionMatrix": {
+    "truePositive": 80,
+    "falsePositive": 0,
+    "falseNegative": 0,
+    "trueNegative": 80
+  },
+  "rocCurve": [
+    {
+      "fpr": 0.0,
+      "tpr": 0.0
+    },
+    {
+      "fpr": 0.0,
+      "tpr": 0.062
+    },
+    {
+      "fpr": 0.0,
+      "tpr": 0.312
+    },
+    {
+      "fpr": 0.0,
+      "tpr": 0.588
+    },
+    {
+      "fpr": 0.0,
+      "tpr": 0.713
+    },
+    {
+      "fpr": 0.0,
+      "tpr": 0.963
+    },
+    {
+      "fpr": 0.013,
+      "tpr": 1.0
+    },
+    {
+      "fpr": 0.113,
+      "tpr": 1.0
+    },
+    {
+      "fpr": 0.2,
+      "tpr": 1.0
+    },
+    {
+      "fpr": 0.263,
+      "tpr": 1.0
+    },
+    {
+      "fpr": 0.425,
+      "tpr": 1.0
+    },
+    {
+      "fpr": 0.55,
+      "tpr": 1.0
+    },
+    {
+      "fpr": 0.637,
+      "tpr": 1.0
+    },
+    {
+      "fpr": 0.762,
+      "tpr": 1.0
+    },
+    {
+      "fpr": 0.838,
+      "tpr": 1.0
+    },
+    {
+      "fpr": 1.0,
+      "tpr": 1.0
+    }
+  ],
+  "featureImportances": [
+    {
+      "feature": "immediately",
+      "importance": 1.0,
+      "description": "Strong phishing indicator n-gram"
+    },
+    {
+      "feature": "credentials",
+      "importance": 0.867,
+      "description": "Strong phishing indicator n-gram"
+    },
+    {
+      "feature": "payment",
+      "importance": 0.853,
+      "description": "Strong phishing indicator n-gram"
+    },
+    {
+      "feature": "review",
+      "importance": 0.851,
+      "description": "Strong benign email indicator n-gram"
+    },
+    {
+      "feature": "account",
+      "importance": 0.812,
+      "description": "Strong phishing indicator n-gram"
+    },
+    {
+      "feature": "24 hours",
+      "importance": 0.776,
+      "description": "Strong phishing indicator n-gram"
+    }
+  ]
+}
